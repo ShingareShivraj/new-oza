@@ -47,7 +47,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     // Start animation and navigate after it finishes
     _controller.forward().whenComplete(() {
       Timer(const Duration(seconds: 2), () {
-Navigator.pushNamed(context, Routes.homeScreen);
+Navigator.popAndPushNamed(context, Routes.homeScreen);
 
       });
     });

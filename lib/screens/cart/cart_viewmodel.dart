@@ -77,7 +77,26 @@ notifyListeners();
 
   void deleteQuantity(int index) async {
     filteredItems.removeAt(index);
+    removeItemFromSharedPreferences(filteredItems[index].name);
     notifyListeners();
+  }
+
+  Future<void> removeItemFromSharedPreferences(String? name) async {
+    final prefs = await SharedPreferences.getInstance();
+    final itemsData = prefs.getString('items') ?? '{"items":[]}'; // Default to empty list
+
+    // Decode the JSON string into a map
+    Map<String, dynamic> itemsMap = jsonDecode(itemsData);
+
+    // Find the item with the specified itemCode and remove it from the list
+    List<dynamic> itemsList = itemsMap['items'];
+    itemsList.removeWhere((item) => item['name'] == name);
+
+    // Save the updated list back to SharedPreferences
+    String updatedItemsJson = jsonEncode(itemsMap);
+    await prefs.setString('items', updatedItemsJson);
+
+    Logger().i('Removed item with itemCode: $updatedItemsJson');
   }
 
   // Decrease item quantity

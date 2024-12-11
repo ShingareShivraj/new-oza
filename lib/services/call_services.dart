@@ -29,5 +29,10 @@ class CallsAndMessagesService {
       throw Exception('Could not launch $url');
     }
   }
+  Future<void> launchInAppBrowserView(Uri url) async {
+    if (!await launchUrl(url, mode: LaunchMode.inAppBrowserView)) {
+      throw Exception('Could not launch $url');
+    }
+  }
 }
 

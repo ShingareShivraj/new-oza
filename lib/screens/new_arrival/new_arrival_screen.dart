@@ -1,10 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:oza/themes/app_bar_logo.dart';
 import 'package:stacked/stacked.dart';
 
 import '../../constants.dart';
-import '../../router.router.dart';
 import 'new_arrival_viewmodel.dart';
 
 class NewArrivalScreen extends StatefulWidget {
@@ -38,7 +36,7 @@ class _NewArrivalScreenState extends State<NewArrivalScreen> {
               ),
               style: const TextStyle(color: Colors.white),
             )
-                : LogoContainer(),
+                : Container(),
             backgroundColor: Colors.blueAccent,
             actions: [
               IconButton(

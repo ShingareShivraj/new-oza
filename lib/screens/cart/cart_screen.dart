@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:stacked/stacked.dart';
-import '../../router.router.dart';
-import 'cart_viewmodel.dart'; // Import the CartViewModel
+import 'cart_viewmodel.dart';
+// Import the CartViewModel
 
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
@@ -96,28 +96,42 @@ class _CartScreenState extends State<CartScreen> {
                         model.saveItems(); // Save changes to SharedPreferences if necessary
                       },
                       child: Card(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        elevation: 6,
-                        child: Padding(
-                          padding: const EdgeInsets.all(16.0),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Checkbox(
-                                tristate: true,
-                                value: isSelected, // This should be the 'selected' property of the item
-                                onChanged: (bool? value) {
-                                  setState(() {
-                                    model.isSelectionMode = true; // Enable selection mode (if needed)
-                                  });
-                                  model.toggleSelection(item); // Pass the updated value to your model
-                                },
-                              ),
+                        elevation: 3,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Checkbox(
+                              tristate: true,
+                              value: isSelected,
+                              onChanged: (bool? value) {
+                                setState(() {
+                                  model.isSelectionMode = true;
+                                });
+                                model.toggleSelection(item);
+                              },
+                            ),
 
-                              Text("${item.itemName}\nsize: ${item.size}"),
-                              Row(
+                            // Wrap the Text widgets in an Expanded widget to take up available space
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "${item.itemName}",
+                                    overflow: TextOverflow.ellipsis, // Truncate text if it's too long
+                                  ),
+                                  Text(
+                                    "size: ${item.size}",
+                                    overflow: TextOverflow.ellipsis, // Truncate text if it's too long
+                                  ),
+                                ],
+                              ),
+                            ),
+
+                            // Use Flexible for the quantity controls to make them more adaptable
+                            Flexible(
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.end,
                                 children: [
                                   IconButton(
                                     icon: const Icon(Icons.remove, size: 20, color: Colors.redAccent),
@@ -130,11 +144,12 @@ class _CartScreenState extends State<CartScreen> {
                                   ),
                                 ],
                               ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
                       ),
                     );
+
 
                   },
                 ),

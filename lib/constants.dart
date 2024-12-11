@@ -3,16 +3,15 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+
 String apiroleprofile ='$baseurl/api/resource/Role Profile';
 String apimember = '$baseurl/api/resource/Employee Master';
 String apilistmember = '$baseurl/api/resource/Tour Partner?fields=["first_name","last_name","name"]';
 getHeight(context) => (MediaQuery.of(context).size.height);
-
 getWidth(context) => (MediaQuery.of(context).size.width);
-
-
 String apiUploadFilePost = '$baseurl/api/method/upload_file';
-const baseurl="https://oza.sanpra.net.in";
+
+const baseurl="https://erp.ozagroupindia.com";
 ///functions
 Future<String> getToken() async {
   final Future<SharedPreferences> prefs0 = SharedPreferences.getInstance();

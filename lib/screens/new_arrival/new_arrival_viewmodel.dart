@@ -22,7 +22,7 @@ class NewArrivalViewModel extends BaseViewModel {
       filteredItemSubGroupList = itemSubGroupList; // Reset to original list
     } else {
       filteredItemSubGroupList = itemSubGroupList.where((item) {
-        return item.name?.toLowerCase().contains(query.toLowerCase()) ?? false;
+        return item.itemName?.toLowerCase().contains(query.toLowerCase()) ?? false;
       }).toList();
     }
     notifyListeners(); // Update UI

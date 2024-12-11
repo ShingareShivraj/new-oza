@@ -21,7 +21,7 @@ class ItemGroupViewModel extends BaseViewModel {
       filteredItemGroupList = itemGroupList;
     } else {
       filteredItemGroupList = itemGroupList
-          .where((product) => product.name?.toLowerCase().contains(query.toLowerCase()) ?? false)
+          .where((product) => product.itemGroup?.toLowerCase().contains(query.toLowerCase()) ?? false)
           .toList();
     }
     notifyListeners();

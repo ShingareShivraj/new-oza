@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:oza/screens/company/company_viewmodel.dart';
 import 'package:stacked/stacked.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-// Import url_launcher
 import '../../services/call_services.dart'; // Import Font Awesome icons
 
 class CompanyInfoView extends StatelessWidget {
@@ -67,7 +66,9 @@ class CompanyInfoView extends StatelessWidget {
                   children: [
                     Expanded(child: _buildSocialMediaIcon(
                       icon: FontAwesomeIcons.facebook,
-                      onPressed: () => _launchUrl('https://www.facebook.com/OZAPIPING/'),
+                      onPressed: () =>CallsAndMessagesService().launchInAppBrowserView(
+                        Uri.parse('https://www.facebook.com/OZAPIPING'),
+                      ),
                     )),
                     Expanded(child: _buildSocialMediaIcon(
                       icon: FontAwesomeIcons.instagram,
@@ -86,6 +87,40 @@ class CompanyInfoView extends StatelessWidget {
                       onPressed: () => CallsAndMessagesService().sendEmail(model.companyInfo['email']),
                     )),
                   ],
+                ),
+
+                const SizedBox(height: 20),
+
+                // Added "Call Us" time information
+                Container(
+                  padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+                  decoration: BoxDecoration(
+                    color: Colors.blueAccent.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: Colors.blueAccent, width: 1),
+                  ),
+                  child: Column(
+                    children: [
+                      const Text(
+                        'Call Us:',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.blueAccent,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                       Text(
+                        'Our customer service is available from 10:00 AM to 6:00 PM.',
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: Colors.grey.shade700,
+                          height: 1.5,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
                 ),
 
                 const SizedBox(height: 30),
@@ -122,39 +157,55 @@ class CompanyInfoView extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
-
                 // Address ListTile with upgraded UI
                 Card(
-                  elevation: 5,
+                  elevation: 5, // Slightly increased elevation for a more prominent shadow effect
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(20), // Softer, modern rounded corners
                   ),
                   child: ListTile(
-                    leading: const Icon(
-                      Icons.location_on,
-                      color: Colors.green,
-                      size: 30,
+                    onTap: () => CallsAndMessagesService().launchInAppBrowserView(
+                      Uri.parse('https://maps.app.goo.gl/V2obY7bBTyZNX7sEA'),
                     ),
-                    title: const Text(
-                      'View Our Address',
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
+                    tileColor: Colors.blueAccent.withOpacity(0.1),
+                    contentPadding: const EdgeInsets.all(16), // Padding inside the tile for better content spacing
+                    // Title section with icon
+                    title: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.directions,
+                          color: Colors.blueAccent,
+                          size: 24, // Slightly larger icon for better visibility
+                        ),
+                        SizedBox(width: 12), // Increased space between icon and text
+                        Text(
+                          'Get Directions',
+                          style: TextStyle(
+                            color: Colors.blueAccent,
+                            fontSize: 18, // Increased font size for better readability
+                            fontWeight: FontWeight.w600, // Slightly lighter font weight for a modern look
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    // Subtitle section (address)
+                    subtitle: Padding(
+                      padding: const EdgeInsets.only(top: 8), // Add some space between title and subtitle
+                      child: Text(
+                        "D33/2 M.I.D.C,Behind Swagat Canteen,\nMiraj, Sangli, Maharashtra, 416410",
+                        style: TextStyle(
+                          color: Colors.grey.shade700,
+                          fontSize: 16,
+                          height: 1.5, // Adequate line height for better readability
+                        ),
                       ),
                     ),
-                    subtitle: const Text(
-                      "D33/2 M.I.D.C\nBehind Swagat Canteen, Miraj\nSangli\nMaharashtra, State Code: 27\nPIN Code: 416410\nIndia",
-                      style: TextStyle(color: Colors.grey),
-                    ),
-                    onTap: () => _launchUrl(
-                        'https://www.google.com/maps/dir//H-23,+OZA+PIPING+SYSTEM+PVT.+LTD.,+behind+Latthe+Polytechnic+College,+M.I,+D.C,+MIDC+Kupwad,+Sangli,+Maharashtra+416436/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x3bc12321e5f2d34d:0xf51f79107d040211?sa=X&ved=1t:57443&ictx=111'), // Replace with actual address URL
-                    tileColor: Colors.green.withOpacity(0.1),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    trailing: const Icon(Icons.arrow_forward, color: Colors.green),
                   ),
                 ),
+
+                const SizedBox(height: 20),
               ],
             ),
           ),
@@ -186,4 +237,6 @@ class CompanyInfoView extends StatelessWidget {
   void _launchUrl(String url) {
     CallsAndMessagesService().launchInWebView(Uri.parse(url));
   }
+
+
 }

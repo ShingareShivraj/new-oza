@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:oza/screens/notification/notification_viewmodel.dart';
 import 'package:stacked/stacked.dart';
-import '../../themes/app_bar_logo.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -20,10 +19,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
         appBar: AppBar(
           title: const Text('Notifications'),
           backgroundColor: Colors.blueAccent,
-          actions: [
-            LogoContainer(),
-            SizedBox(width: 15),
-          ],
+
         ),
         body: SingleChildScrollView(
           child: Padding(
