@@ -1,6 +1,6 @@
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart'; // Import Google Fonts package
+// import 'package:google_fonts/google_fonts.dart'; // Import Google Fonts package
 import 'package:oza/router.locator.dart';
 import 'package:oza/router.router.dart';
 import 'package:oza/screens/splash_screen.dart';
@@ -55,18 +55,18 @@ class MyApp extends StatelessWidget {
                 'Montserrat', // Custom font for the app, fallback to Montserrat
             colorScheme: lightScheme,
             textTheme: TextTheme(
-              displayLarge: GoogleFonts.poppins(
+              displayLarge: TextStyle(
                 // Google font for larger display text
                 fontSize: 32,
                 fontWeight: FontWeight.bold,
                 color: lightScheme.onSurface,
               ),
-              bodyLarge: GoogleFonts.openSans(
+              bodyLarge: TextStyle(
                 // Google font for body text
                 fontSize: 16,
                 color: lightScheme.onSurface,
               ),
-              labelLarge: GoogleFonts.montserrat(
+              labelLarge: TextStyle(
                 // Google font for labels
                 fontSize: 14,
                 fontWeight: FontWeight.bold,
@@ -77,7 +77,7 @@ class MyApp extends StatelessWidget {
               style: ElevatedButton.styleFrom(
                 backgroundColor: lightScheme.primary,
                 foregroundColor: Colors.white,
-                textStyle: GoogleFonts.montserrat(
+                textStyle: TextStyle(
                   // Use Montserrat for button text
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
@@ -87,7 +87,7 @@ class MyApp extends StatelessWidget {
             appBarTheme: AppBarTheme(
               backgroundColor: lightScheme.primary,
               foregroundColor: lightScheme.onPrimary,
-              titleTextStyle: GoogleFonts.montserrat(
+              titleTextStyle: TextStyle(
                 // Use Montserrat for button text
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
@@ -101,18 +101,18 @@ class MyApp extends StatelessWidget {
                 'Montserrat', // Custom font for the app, fallback to Montserrat
             colorScheme: darkScheme,
             textTheme: TextTheme(
-              displayLarge: GoogleFonts.poppins(
+              displayLarge: TextStyle(
                 // Google font for display in dark mode
                 fontSize: 32,
                 fontWeight: FontWeight.bold,
                 color: darkScheme.onSurface,
               ),
-              bodyLarge: GoogleFonts.openSans(
+              bodyLarge: TextStyle(
                 // Google font for body text in dark mode
                 fontSize: 16,
                 color: darkScheme.onSurface,
               ),
-              labelLarge: GoogleFonts.montserrat(
+              labelLarge: TextStyle(
                 // Google font for labels in dark mode
                 fontSize: 14,
                 fontWeight: FontWeight.bold,
@@ -123,7 +123,7 @@ class MyApp extends StatelessWidget {
               style: ElevatedButton.styleFrom(
                 backgroundColor: darkScheme.primary,
                 foregroundColor: Colors.white,
-                textStyle: GoogleFonts.montserrat(
+                textStyle: TextStyle(
                   // Use Montserrat for button text in dark mode
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
@@ -133,7 +133,7 @@ class MyApp extends StatelessWidget {
             appBarTheme: AppBarTheme(
               backgroundColor: darkScheme.primary,
               foregroundColor: darkScheme.onPrimary,
-              titleTextStyle: GoogleFonts.roboto(
+              titleTextStyle: TextStyle(
                 // Example Google Font for appBar in dark mode
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
